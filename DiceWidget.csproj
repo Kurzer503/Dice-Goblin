@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+    <!-- Only used for System.Windows.Forms.Screen (monitor/work-area detection).
+         Kept isolated to Services/ScreenService.cs so it never collides with
+         WPF's own Application/MessageBox/etc. types elsewhere in the project. -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>DiceWidget</AssemblyName>
+    <RootNamespace>DiceWidget</RootNamespace>
+    <Version>1.0.0</Version>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- This is what File Explorer shows for DiceWidget.exe and what a
+         pinned-to-taskbar shortcut displays (there's no live taskbar button
+         while running - both windows set ShowInTaskbar="False" since this
+         is meant to feel like a desktop widget, not a normal app window).
+         White icosahedron on a dark rounded-square backing so it stays
+         readable on both light and dark taskbars/Explorer themes. -->
+    <ApplicationIcon>Assets\dice-goblin.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Also embedded as a WPF resource so the windows can reference the
+         same icon for their own Icon property (title bar / Alt-Tab), not
+         just the exe's file icon. -->
+    <Resource Include="Assets\dice-goblin.ico" />
+  </ItemGroup>
+
+</Project>

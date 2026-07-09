@@ -1,0 +1,62 @@
+<Window x:Class="DiceWidget.DiceBoxWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Dice Box"
+        Icon="Assets/dice-goblin.ico"
+        Width="320" Height="300"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ResizeMode="NoResize"
+        WindowStartupLocation="Manual"
+        MouseLeftButtonDown="Window_MouseLeftButtonDown"
+        MouseMove="Window_MouseMove"
+        MouseLeftButtonUp="Window_MouseLeftButtonUp">
+
+    <Grid Background="Transparent">
+        <Grid.ContextMenu>
+            <ContextMenu x:Name="SpawnMenu">
+                <MenuItem Header="d4"   Tag="D4"   Click="SpawnMenuItem_Click"/>
+                <MenuItem Header="d6"   Tag="D6"   Click="SpawnMenuItem_Click"/>
+                <MenuItem Header="d8"   Tag="D8"   Click="SpawnMenuItem_Click"/>
+                <MenuItem Header="d10"  Tag="D10"  Click="SpawnMenuItem_Click"/>
+                <MenuItem Header="d12"  Tag="D12"  Click="SpawnMenuItem_Click"/>
+                <MenuItem Header="d20"  Tag="D20"  Click="SpawnMenuItem_Click"/>
+                <MenuItem Header="d100" Tag="D100" Click="SpawnMenuItem_Click"/>
+                <Separator/>
+                <MenuItem Header="Exit" Click="ExitMenuItem_Click"/>
+            </ContextMenu>
+        </Grid.ContextMenu>
+
+        <!-- Hexagonal wood dice-tray face with a carved vine-and-leaf inlay
+             border, matching the reference photos. The actual shapes (hex
+             outlines, wood grain, border, leaves) are built in code-behind
+             from BoxShapeService using coordinates ported from an HTML/SVG
+             mockup that was rendered and visually checked in a browser
+             first - not hand-guessed blind. The open center (no emblem) is
+             deliberate: there's room there for a name/logo once we've got
+             one, without having to redesign the border. -->
+        <Canvas x:Name="BoxCanvas" Width="320" Height="300"/>
+
+        <!-- Update-in-progress overlay: a plain gray bar across the middle
+             of the box with "Updating" on it, while UpdateService downloads
+             a new version in the background. Hidden by default; shown/
+             hidden by BeginUpdatingUi()/EndUpdatingUi() in code-behind.
+             Dragging and the spawn menu are blocked separately (see
+             Window_MouseLeftButtonDown and SpawnMenu.IsEnabled) since this
+             bar sitting visually on top doesn't by itself stop clicks
+             reaching the Window's own handlers underneath. Deliberately
+             plain/generic rather than styled like the rest of the box - a
+             temporary system-status strip, not part of the box's own art. -->
+        <Grid x:Name="UpdateOverlay" Width="320" Height="300" Visibility="Collapsed">
+            <Border Background="#CC808080" Height="44" VerticalAlignment="Center">
+                <TextBlock Text="Updating"
+                           FontFamily="Segoe UI" FontWeight="Bold" FontSize="18"
+                           Foreground="White"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
